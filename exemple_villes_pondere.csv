@@ -1,0 +1,14 @@
+source;target;distance
+Casablanca;Rabat;87
+Casablanca;Settat;145
+Casablanca;El Jadida;105
+Rabat;Kénitra;45
+Rabat;Fès;210
+Fès;Meknès;60
+Meknès;Marrakech;470
+Settat;Marrakech;230
+Marrakech;Agadir;250
+Agadir;Laâyoune;530
+El Jadida;Safi;140
+Safi;Marrakech;160
+Kénitra;Tanger;150

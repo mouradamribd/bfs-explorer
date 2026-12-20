@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets (ne jamais publier)
+.streamlit/secrets.toml
+
+# Résultats générés par benchmark.py (à décommenter si vous ne voulez pas les publier)
+# resultats/
+
+# Système
+.DS_Store
+Thumbs.db

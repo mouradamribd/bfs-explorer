@@ -1,0 +1,6 @@
+sommets,aretes,bfs_median_ms,bfs_ecart_ms,networkx_median_ms,networkx_ecart_ms,distances_identiques,scipy_median_ms,scipy_ecart_ms
+200,201,0.3444,0.0053,0.2219,0.0232,True,0.2254,0.0738
+500,1230,0.4774,0.0432,1.0141,0.9091,True,0.2635,0.0501
+1000,4985,3.6327,1.0343,0.7976,0.4017,True,0.2926,0.098
+2000,19931,6.9294,1.1393,3.1842,1.0994,True,0.966,0.7821
+5000,124330,24.0791,1.2563,3.5387,0.3724,True,7.488,0.6743
