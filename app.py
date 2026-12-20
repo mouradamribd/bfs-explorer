@@ -656,6 +656,42 @@ Le BFS minimise le **nombre d'arêtes**, pas la somme des poids. Sur un graphe p
 utiliser Dijkstra (poids positifs) ou Bellman-Ford (poids négatifs).
 """
 
+HARNAS_CODE = '''def chronometre(fonction, repetitions: int):
+    """Échauffement, puis médiane et écart-type en millisecondes."""
+    fonction()                                  # échauffement (non mesuré)
+    temps = []
+    for _ in range(repetitions):
+        debut = time.perf_counter()
+        fonction()
+        temps.append((time.perf_counter() - debut) * 1000.0)
+    return float(np.median(temps)), float(np.std(temps))'''
+
+CAS_MEILLEUR_CODE = '''# --- Meilleur cas --------------------------------------------------------- #
+# Cible = voisin direct du départ (distance 1). Avec l'arrêt anticipé,
+# seul le premier niveau est exploré : temps quasi constant.
+adjacence = construit_adjacence(aretes, oriente)   # préparé AVANT la mesure
+voisin = next(iter(G.neighbors(depart)))
+
+temps, ecart = chronometre(
+    lambda: bfs(aretes, depart, cible=voisin, oriente=oriente, adjacence=adjacence),
+    repetitions=9,
+)'''
+
+CAS_PIRE_CODE = '''# --- Pire cas ------------------------------------------------------------- #
+# Cible absente du graphe : l'arrêt anticipé ne se déclenche jamais,
+# tout le graphe est exploré (O(V + E)).
+temps, ecart = chronometre(
+    lambda: bfs(aretes, depart, cible="absent", oriente=oriente, adjacence=adjacence),
+    repetitions=9,
+)'''
+
+CAS_COMPLET_CODE = '''# --- Parcours complet ----------------------------------------------------- #
+# Aucune cible : tout le graphe est visité, sans recherche.
+temps, ecart = chronometre(
+    lambda: bfs(aretes, depart, cible=None, oriente=oriente, adjacence=adjacence),
+    repetitions=9,
+)'''
+
 # --------------------------------------------------------------------------- #
 # Petites icônes SVG (dessinées à la main, couleur du thème)
 # --------------------------------------------------------------------------- #
@@ -1829,15 +1865,46 @@ def page_mesures():
 
 
 def page_aide():
-    entete("Aide", "Principe de l'algorithme, complexité, formats de fichiers et code source.")
+    entete("Aide", "Principe de l'algorithme, complexité, code source des cas de test et formats.")
 
-    onglet_principe, onglet_cas, onglet_formats, onglet_code = st.tabs(
-        ["Principe", "Complexité et cas", "Formats de fichiers", "Code source"]
+    onglet_principe, onglet_cas, onglet_cas_code, onglet_formats, onglet_code = st.tabs(
+        ["Principe", "Complexité et cas", "Cas de test (code source)", "Formats de fichiers",
+         "Code source du moteur"]
     )
     with onglet_principe:
         st.markdown(DOC_PRINCIPE)
     with onglet_cas:
         st.markdown(DOC_CAS)
+    with onglet_cas_code:
+        st.markdown(
+            "Chaque scénario est mesuré avec le même harnais : un échauffement non "
+            "chronométré, puis plusieurs répétitions dont on garde la **médiane** et "
+            "l'**écart-type** (en millisecondes). La liste d'adjacence est construite "
+            "*avant* la mesure, pour ne chronométrer que le parcours lui-même."
+        )
+        st.subheader("Le harnais de mesure")
+        st.code(HARNAS_CODE, language="python")
+        st.subheader("1. Meilleur cas")
+        st.markdown(
+            "La cible est un **voisin direct** du sommet de départ. L'arrêt anticipé "
+            "coupe le parcours dès que la cible est découverte : seul le premier niveau "
+            "est exploré, même si le graphe compte des milliers de sommets."
+        )
+        st.code(CAS_MEILLEUR_CODE, language="python")
+        st.subheader("2. Pire cas")
+        st.markdown(
+            "La cible est **absente** du graphe. L'arrêt anticipé ne peut jamais se "
+            "déclencher : le BFS explore tous les sommets et toutes les arêtes avant de "
+            "conclure à l'échec. C'est le scénario le plus coûteux, en O(V + E)."
+        )
+        st.code(CAS_PIRE_CODE, language="python")
+        st.subheader("3. Parcours complet")
+        st.markdown(
+            "Aucune cible (`cible=None`) : tout le graphe est visité. Sert de référence "
+            "théorique : le meilleur cas doit être très rapide, le pire cas et le parcours "
+            "complet quasi identiques (même volume de travail)."
+        )
+        st.code(CAS_COMPLET_CODE, language="python")
     with onglet_formats:
         st.markdown(DOC_FORMATS)
     with onglet_code:

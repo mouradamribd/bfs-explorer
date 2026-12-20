@@ -1,16 +1,16 @@
 sommets,cas,median_ms,ecart_ms
-200,meilleur (cible voisine),0.0099,0.0008
-200,pire (cible absente),0.3897,0.032
-200,parcours complet,0.3457,0.0103
-500,meilleur (cible voisine),0.0129,0.058
-500,pire (cible absente),0.7731,0.8232
-500,parcours complet,0.7117,0.4965
-1000,meilleur (cible voisine),0.0066,0.002
-1000,pire (cible absente),2.9633,0.9228
-1000,parcours complet,3.5126,1.0025
-2000,meilleur (cible voisine),0.0202,0.0067
-2000,pire (cible absente),7.4598,2.5667
-2000,parcours complet,12.8182,0.6894
-5000,meilleur (cible voisine),0.0076,0.0006
-5000,pire (cible absente),23.3884,3.2998
-5000,parcours complet,20.3768,1.7665
+200,meilleur (cible voisine),0.0043,0.0008
+200,pire (cible absente),0.2319,0.103
+200,parcours complet,0.1287,0.0018
+500,meilleur (cible voisine),0.0042,0.0005
+500,pire (cible absente),1.2441,0.4853
+500,parcours complet,1.6399,0.0977
+1000,meilleur (cible voisine),0.0118,0.0023
+1000,pire (cible absente),3.9839,0.3841
+1000,parcours complet,4.0561,0.3443
+2000,meilleur (cible voisine),0.0074,0.0005
+2000,pire (cible absente),4.6527,1.2075
+2000,parcours complet,5.2646,1.1074
+5000,meilleur (cible voisine),0.0092,0.0015
+5000,pire (cible absente),121.1033,42.3046
+5000,parcours complet,90.4275,12.582
